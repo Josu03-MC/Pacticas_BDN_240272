@@ -1,4 +1,11 @@
-# Practica 04
+﻿# Practica 04
+
+## Documentación en GitHub Pages
+
+[Ver portada del diagrama y diccionario](https://josu03-mc.github.io/Pacticas_BDN_240272/Practica04/diagrama/index.html)
+
+- [Modelo relacional interactivo](https://josu03-mc.github.io/Pacticas_BDN_240272/Practica04/diagrama/erd/)
+- [Diccionario de datos](https://josu03-mc.github.io/Pacticas_BDN_240272/Practica04/diagrama/diccionario/)
 
 Validación funcional, transaccional y de auditoría mediante triggers sobre la base de datos de comercio electrónico `db_test_7b` en MySQL, ejecutando cinco escenarios de compra completos y generando vistas individuales de trazabilidad como evidencia.
 

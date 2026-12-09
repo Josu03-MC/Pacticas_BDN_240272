@@ -1,0 +1,258 @@
+﻿<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diccionario de datos · db_test_7b</title><link rel="stylesheet" href="../assets/css/main.css"></head><body>
+<header class="top"><div class="eyebrow">db_test_7b · Referencia estática</div><h1>Diccionario de datos</h1><div class="subtitle">Definiciones físicas derivadas de respaldo10.sql · MySQL 8.0.42</div><div class="stats"><span class="stat"><b>25</b> tablas</span><span class="stat"><b>32</b> relaciones FK</span></div></header>
+<nav class="bar"><a href="../erd/">Diagrama ER</a><a class="selected" href="./">Diccionario estático</a><a href="../">Portada</a></nav><main class="dictionary"><p>Los tipos, valores predeterminados y restricciones se transcriben del esquema SQL del respaldo.</p><input class="search" id="search" type="search" placeholder="Buscar tabla o campo…" aria-label="Buscar tabla o campo">
+<section class="group" id="tb_buyer_orders"><h3><code>tb_buyer_orders</code> <span class="hint">· 8 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>seller_ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>FK → tb_users.ID</td><td><code>—</code></td></tr>
+<tr><td><code>subtotal</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><code>&#39;0.00&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>shipping_cost</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><code>&#39;0.00&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>fulfillment_status</code></td><td><code>enum(&#39;Pending&#39;,&#39;Accepted&#39;,&#39;Preparing&#39;,&#39;Sent&#39;,&#39;Delivered&#39;,&#39;Canceled&#39;,&#39;Returned&#39;)</code></td><td>No</td><td><code>&#39;Pending&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_carts"><h3><code>tb_carts</code> <span class="hint">· 5 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>FK → tb_users.ID</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No especificado</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_logs"><h3><code>tb_logs</code> <span class="hint">· 10 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>table_name</code></td><td><code>varchar(80)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>table_operation</code></td><td><code>enum(&#39;Create&#39;,&#39;Read&#39;,&#39;Update&#39;,&#39;Delete&#39;)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>db_user</code></td><td><code>varchar(80)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>operation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>table_description</code></td><td><code>text</code></td><td>No especificado</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>record_id</code></td><td><code>int</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>operation_description</code></td><td><code>varchar(255)</code></td><td>No</td><td><code>&#39;Operaci&#243;n ejecutada por trigger&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>operation_status</code></td><td><code>bit(1)</code></td><td>No especificado</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>product_id</code></td><td><code>int</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_order_cancellations"><h3><code>tb_order_cancellations</code> <span class="hint">· 8 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>FK → tb_buyer_orders.ID</td><td><code>—</code></td></tr>
+<tr><td><code>reason</code></td><td><code>text</code></td><td>No especificado</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_at</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_by</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_payment_methods"><h3><code>tb_payment_methods</code> <span class="hint">· 9 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>FK → tb_users.ID</td><td><code>—</code></td></tr>
+<tr><td><code>name</code></td><td><code>varchar(50)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>description</code></td><td><code>varchar(255)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_at</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_by</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_payment_transaction"><h3><code>tb_payment_transaction</code> <span class="hint">· 9 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>payment_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>FK → tb_payments.ID</td><td><code>—</code></td></tr>
+<tr><td><code>transaction_ref</code></td><td><code>varchar(255)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>amount</code></td><td><code>decimal(12,2)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_at</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_by</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_payments"><h3><code>tb_payments</code> <span class="hint">· 9 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>FK → tb_buyer_orders.ID</td><td><code>—</code></td></tr>
+<tr><td><code>user_payment_method_ID</code></td><td><code>bigint unsigned</code></td><td>S&#237;</td><td><code>NULL</code></td><td>FK → tbd_user_payment_methods.ID</td><td><code>—</code></td></tr>
+<tr><td><code>amount</code></td><td><code>decimal(12,2)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_at</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_by</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_people"><h3><code>tb_people</code> <span class="hint">· 12 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>person_ID</code></td><td><code>bigint unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>user_ID</code></td><td><code>int</code></td><td>S&#237;</td><td><code>NULL</code></td><td>FK → tb_users.ID</td><td><code>—</code></td></tr>
+<tr><td><code>courtesy_title</code></td><td><code>varchar(20)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>given_names</code></td><td><code>varchar(150)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>family_names</code></td><td><code>varchar(150)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>birth_date</code></td><td><code>date</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>gender</code></td><td><code>enum(&#39;Hombre&#39;,&#39;Mujer&#39;,&#39;Prefiero no decirlo&#39;)</code></td><td>No</td><td><code>&#39;Prefiero no decirlo&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>country_code</code></td><td><code>char(2)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>phone</code></td><td><code>varchar(25)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No especificado</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No especificado</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No especificado</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_product_categories"><h3><code>tb_product_categories</code> <span class="hint">· 5 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>product_Id</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_products.ID</td><td><code>—</code></td></tr>
+<tr><td><code>category_Id</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tbc_categories.ID</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_products"><h3><code>tb_products</code> <span class="hint">· 9 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>SKU</code></td><td><code>varchar(50)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>name</code></td><td><code>varchar(250)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>description</code></td><td><code>text</code></td><td>No especificado</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>current_price</code></td><td><code>decimal(10,2)</code></td><td>No</td><td><code>&#39;0.00&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>current_stock</code></td><td><code>int unsigned</code></td><td>No</td><td><code>&#39;0&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No especificado</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_refunds"><h3><code>tb_refunds</code> <span class="hint">· 9 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>FK → tb_buyer_orders.ID</td><td><code>—</code></td></tr>
+<tr><td><code>reason</code></td><td><code>text</code></td><td>No especificado</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>amount</code></td><td><code>decimal(12,2)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_at</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_by</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_returns"><h3><code>tb_returns</code> <span class="hint">· 8 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>FK → tb_buyer_orders.ID</td><td><code>—</code></td></tr>
+<tr><td><code>reason</code></td><td><code>text</code></td><td>No especificado</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_at</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_by</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_shipments"><h3><code>tb_shipments</code> <span class="hint">· 10 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>FK → tb_buyer_orders.ID</td><td><code>—</code></td></tr>
+<tr><td><code>address_ID</code></td><td><code>bigint unsigned</code></td><td>S&#237;</td><td><code>NULL</code></td><td>FK → tb_user_addresses.ID</td><td><code>—</code></td></tr>
+<tr><td><code>carrier</code></td><td><code>varchar(50)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>tracking_number</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_at</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_by</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_user_addresses"><h3><code>tb_user_addresses</code> <span class="hint">· 12 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>bigint unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>FK → tb_users.ID</td><td><code>—</code></td></tr>
+<tr><td><code>address_label</code></td><td><code>varchar(100)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>recipient_name</code></td><td><code>varchar(150)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>recipient_phone</code></td><td><code>varchar(25)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>delivery_instructions</code></td><td><code>varchar(500)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>latitude</code></td><td><code>decimal(10,7)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>longitude</code></td><td><code>decimal(10,7)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>is_default</code></td><td><code>tinyint(1)</code></td><td>No</td><td><code>&#39;0&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tb_users"><h3><code>tb_users</code> <span class="hint">· 8 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>email</code></td><td><code>varchar(100)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>nick</code></td><td><code>varchar(50)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>password</code></td><td><code>varchar(255)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_login</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No especificado</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbc_categories"><h3><code>tbc_categories</code> <span class="hint">· 7 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>name</code></td><td><code>varchar(120)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>description</code></td><td><code>text</code></td><td>No especificado</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>sup_id_category</code></td><td><code>int unsigned</code></td><td>S&#237;</td><td><code>NULL</code></td><td>FK → tbc_categories.ID</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbc_payment_methods_types"><h3><code>tbc_payment_methods_types</code> <span class="hint">· 6 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>code</code></td><td><code>varchar(30)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>description</code></td><td><code>text</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No especificado</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbd_address_components"><h3><code>tbd_address_components</code> <span class="hint">· 8 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>bigint unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>address_ID</code></td><td><code>bigint unsigned</code></td><td>No</td><td><code>—</code></td><td>FK → tb_user_addresses.ID</td><td><code>—</code></td></tr>
+<tr><td><code>value</code></td><td><code>varchar(255)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>component_type</code></td><td><code>varchar(50)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>address_sup_ID</code></td><td><code>bigint unsigned</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbd_cancellation_items"><h3><code>tbd_cancellation_items</code> <span class="hint">· 7 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>cancellation_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_order_cancellations.ID</td><td><code>—</code></td></tr>
+<tr><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_products.ID</td><td><code>—</code></td></tr>
+<tr><td><code>quantity</code></td><td><code>int unsigned</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_at</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_by</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbd_carts_items"><h3><code>tbd_carts_items</code> <span class="hint">· 5 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>cart_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_carts.ID</td><td><code>—</code></td></tr>
+<tr><td><code>provider_ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>—</code></td></tr>
+<tr><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>—</code></td></tr>
+<tr><td><code>quantity</code></td><td><code>int unsigned</code></td><td>No</td><td><code>&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbd_order_items"><h3><code>tbd_order_items</code> <span class="hint">· 9 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>seller_order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>FK → tb_buyer_orders.ID</td><td><code>—</code></td></tr>
+<tr><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>provider_ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>product_name</code></td><td><code>varchar(255)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>quantity</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>unit_price</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>subtotal</code></td><td><code>decimal(12,2)</code></td><td>No especificado</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbd_products_users_providers"><h3><code>tbd_products_users_providers</code> <span class="hint">· 8 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_users.ID</td><td><code>—</code></td></tr>
+<tr><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_products.ID</td><td><code>—</code></td></tr>
+<tr><td><code>type_ownership</code></td><td><code>enum(&#39;Owner&#39;,&#39;Reseller&#39;,&#39;Distributor&#39;)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>avalaible_date</code></td><td><code>datetime</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbd_return_items"><h3><code>tbd_return_items</code> <span class="hint">· 7 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>return_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_returns.ID</td><td><code>—</code></td></tr>
+<tr><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_products.ID</td><td><code>—</code></td></tr>
+<tr><td><code>quantity</code></td><td><code>int unsigned</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_at</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>created_by</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>timestamp</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbd_user_payment_methods"><h3><code>tbd_user_payment_methods</code> <span class="hint">· 11 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td><code>bigint unsigned</code></td><td>No</td><td><code>—</code></td><td>PK</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>FK → tb_users.ID</td><td><code>—</code></td></tr>
+<tr><td><code>payment_method_type_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>FK → tbc_payment_methods_types.ID</td><td><code>—</code></td></tr>
+<tr><td><code>provider</code></td><td><code>varchar(60)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>provider_method_ref</code></td><td><code>varchar(255)</code></td><td>No</td><td><code>—</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>label</code></td><td><code>varchar(100)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_four</code></td><td><code>char(4)</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>is_default</code></td><td><code>tinyint(1)</code></td><td>No</td><td><code>&#39;0&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>S&#237;</td><td><code>NULL</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+<section class="group" id="tbd_users_wishlist_products"><h3><code>tbd_users_wishlist_products</code> <span class="hint">· 5 campos</span></h3><div class="tablewrap"><table><thead><tr><th>Campo</th><th>Tipo SQL</th><th>Nulo</th><th>Predeterminado</th><th>Clave</th><th>Extra</th></tr></thead><tbody>
+<tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_users.ID</td><td><code>—</code></td></tr>
+<tr><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><code>—</code></td><td>PK; FK → tb_products.ID</td><td><code>—</code></td></tr>
+<tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><code>b&#39;1&#39;</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>—</code></td></tr>
+<tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No</td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td><code>ON UPDATE CURRENT_TIMESTAMP</code></td></tr>
+</tbody></table></div></section>
+</main><footer>Fuente: respaldo10.sql · Diccionario estático; no consulta una base de datos en vivo.</footer><script>const q=document.getElementById("search");q.addEventListener("input",()=>{const s=q.value.toLowerCase();document.querySelectorAll(".group").forEach(g=>{g.hidden=!g.innerText.toLowerCase().includes(s)})});</script></body></html>
