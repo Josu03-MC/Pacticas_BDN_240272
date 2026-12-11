@@ -42,18 +42,7 @@ Línea de tiempo interactiva personal de Josué Oloarte Hernández para el 2.º 
 | v07 | Viernes 27 · 14:15 | Conferencia Magistral | Más Allá del Producto: Personas, Procesos e Innovación | I.T.I.C. Edith Calva Pacheco | Cancha techada de la UTXJ |
 | v08 | Viernes 27 · 15:00 | Conferencia Magistral | Ecosistemas Digitales | M.B.A. Perla Salcedo Sánchez | Cancha techada de la UTXJ |
 
-## Abrir localmente
+## Abrir linea de tiempo
 
 [Ver sitio publicado](https://josu03-mc.github.io/Pacticas_BDN_240272/LineaDeTiempo/)
 
-1. Abre `linea_tiempo.html` directamente en un navegador moderno, o sirve esta carpeta desde un servidor local:
-
-   ```powershell
-   cd LineaDeTiempo
-   python -m http.server 8000
-   ```
-
-2. Visita `http://localhost:8000/`. `index.html` redirige a la bitácora principal.
-3. Para imprimir o guardar como PDF, usa el botón **Imprimir / PDF** y elige la opción de PDF del diálogo de impresión.
-
-El glosario y las actividades están integrados en el HTML; no hay imágenes externas ni recursos que requieran conexión a Internet.
