@@ -8,7 +8,6 @@ Línea de tiempo interactiva personal de Josué Oloarte Hernández para el 2.º 
 - Búsqueda, filtros por día y tipo, alta y eliminación de sesiones, importación/exportación JSON, restablecimiento e impresión/PDF.
 - Guardado automático en `localStorage` con la clave `bitacora_next_utxj_2026_josue`.
 - Glosario de 26 conceptos con búsqueda y filtros por categoría.
-- Bitácora de asistencia de cinco días. Las imágenes elegidas se previsualizan localmente en memoria con `URL.createObjectURL`; no se envían ni quedan guardadas al cerrar la página.
 - Meta profesional: integrar arquitecturas de datos, desarrollo web full-stack e IA en proyectos reales y validar soluciones con usuarios finales (diciembre de 2026).
 
 ## Tabla de asistencia
@@ -45,6 +44,8 @@ Línea de tiempo interactiva personal de Josué Oloarte Hernández para el 2.º 
 
 ## Abrir localmente
 
+[Ver sitio publicado](https://josu03-mc.github.io/Pacticas_BDN_240272/LineaDeTiempo/)
+
 1. Abre `linea_tiempo.html` directamente en un navegador moderno, o sirve esta carpeta desde un servidor local:
 
    ```powershell
@@ -54,6 +55,5 @@ Línea de tiempo interactiva personal de Josué Oloarte Hernández para el 2.º 
 
 2. Visita `http://localhost:8000/`. `index.html` redirige a la bitácora principal.
 3. Para imprimir o guardar como PDF, usa el botón **Imprimir / PDF** y elige la opción de PDF del diálogo de impresión.
-4. Las imágenes adjuntas en evidencias solo existen en memoria durante la sesión actual. JSON exportado contiene el catálogo y sus reflexiones, no las imágenes.
 
 El glosario y las actividades están integrados en el HTML; no hay imágenes externas ni recursos que requieran conexión a Internet.
